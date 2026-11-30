@@ -5,7 +5,7 @@ export const API_BASE_URL = isDevelopment ? '' : (import.meta.env.VITE_API_BASE_
 
 // Acceso de invitados (botón del login, /invited y /guest/*).
 // Cambiar a true para volver a habilitarlo.
-export const GUEST_ACCESS_ENABLED = false;
+export const GUEST_ACCESS_ENABLED = true;
 
 // ============================================================
 // ENDPOINTS DE LA API v1 - Basado en OpenAPI
