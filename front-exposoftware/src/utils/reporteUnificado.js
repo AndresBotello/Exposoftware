@@ -287,6 +287,21 @@ export function construirReporteUnificado(reporte) {
   }, {})).sort((a, b) => b[1] - a[1]);
   lienzo.subtitulo('Proyectos por área temática');
   lienzo.tabla(['Área temática', 'Proyectos'], porArea.map(([k, n]) => [k, n]), [70, 20]);
+  const materias = reporte.materias || [];
+  if (materias.length > 0) {
+    lienzo.barrasHorizontales(
+      'Proyectos por materia',
+      materias.slice(0, 12).map((x) => ({ etiqueta: x.materia, valor: x.proyectos })),
+      AZUL_MEDIO,
+      Math.max(...materias.map((x) => x.proyectos)),
+    );
+  }
+  lienzo.subtitulo('Listado de proyectos');
+  lienzo.tabla(
+    ['Proyecto', 'Estado', 'Área', 'Línea', 'Integrantes'],
+    proyectos.map((p) => [p.titulo_proyecto, p.estado, p.area, p.linea, p.integrantes]),
+    [38, 14, 18, 14, 40],
+  );
 
   // 3. Asistencia
   lienzo.seccion('3. Asistencia y usuarios');
@@ -297,6 +312,19 @@ export function construirReporteUnificado(reporte) {
     [{ nombre: 'Asistentes', color: VERDE, valores: roles.map(([, n]) => n) }],
   );
   lienzo.parrafo(`Asistentes únicos: ${m.asistentes_unicos}. Nuevos usuarios (primera vez en un evento): ${m.nuevos_usuarios}.`);
+  const porHora = reporte.asistencia_por_hora || [];
+  if (porHora.length > 0) {
+    lienzo.barrasAgrupadas(
+      'Asistencia por hora de ingreso',
+      porHora.map((h) => h.hora),
+      [{ nombre: 'Ingresos', color: AZUL_MEDIO, valores: porHora.map((h) => h.asistencias) }],
+    );
+  }
+  const certificados = reporte.certificados || { emitidos: 0, personas: 0 };
+  lienzo.tarjetas([
+    { etiqueta: 'Certificados emitidos', valor: certificados.emitidos, color: VERDE },
+    { etiqueta: 'Personas con certificado', valor: certificados.personas, color: AZUL_MEDIO },
+  ]);
 
   // 4. Calificaciones de jurado
   lienzo.seccion('4. Calificaciones de jurado');
@@ -335,6 +363,18 @@ export function construirReporteUnificado(reporte) {
       [80, 20],
     );
   });
+
+  lienzo.seccion('6. Listado de asistentes');
+  lienzo.tabla(
+    ['Nombre', 'Correo', 'Rol', 'Primer ingreso'],
+    (reporte.asistentes || []).map((a) => [
+      a.nombre,
+      a.correo,
+      a.rol,
+      a.primer_ingreso ? new Date(a.primer_ingreso).toLocaleString('es-CO') : '—',
+    ]),
+    [34, 42, 16, 22],
+  );
 
   lienzo.pie();
   return lienzo.pdf;
