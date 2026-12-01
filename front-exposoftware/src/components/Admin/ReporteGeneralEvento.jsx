@@ -4,7 +4,7 @@ import { Dropdown } from 'primereact/dropdown';
 import EventosService from '../../Services/EventosService';
 import * as AuthService from '../../Services/AuthService';
 import { API_BASE_URL } from '../../utils/constants';
-import { descargarReporteEventoGeneral } from '../../utils/reporteGeneralEvento';
+import { descargarReporteUnificado } from '../../utils/reporteUnificado';
 import { ordenarEventos, etiquetaEstadoEvento } from '../../utils/eventoActual';
 
 /** Tarjeta del panel principal: elige un evento y descarga su reporte general en Word. */
@@ -38,7 +38,7 @@ export default function ReporteGeneralEvento() {
       });
       const body = await response.json();
       if (!response.ok) throw new Error(body.message || 'No se pudo generar el reporte');
-      await descargarReporteEventoGeneral(body.data);
+      descargarReporteUnificado(body.data);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -48,9 +48,9 @@ export default function ReporteGeneralEvento() {
 
   return (
     <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-      <h2 className="text-base font-semibold text-gray-900">Reporte general del evento</h2>
+      <h2 className="text-base font-semibold text-gray-900">Reporte general del programa</h2>
       <p className="mt-1 text-sm text-gray-600">
-        Métricas del evento, comparación con el evento anterior, proyectos, calificaciones de jurado y ranking.
+        Un solo PDF con las métricas del evento, la comparación con el evento anterior, gráficas, proyectos, asistencia, calificadores y ranking.
       </p>
       {error && <p className="mt-3 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
       <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3 md:items-end">
@@ -67,8 +67,8 @@ export default function ReporteGeneralEvento() {
           />
         </div>
         <Button
-          label="Descargar reporte en Word"
-          icon="pi pi-download"
+          label="Descargar reporte en PDF"
+          icon="pi pi-file-pdf"
           loading={descargando}
           disabled={!idEvento}
           onClick={descargar}
