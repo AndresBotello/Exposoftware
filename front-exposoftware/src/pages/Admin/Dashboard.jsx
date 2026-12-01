@@ -7,6 +7,7 @@ import DashboardService from "../../Services/DashboardService";
 import { ProgressSpinner } from 'primereact/progressspinner';
 import { Chart } from 'primereact/chart';
 import ReportGenerator from "../../components/ReportGenerator";
+import ReporteGeneralEvento from "../../components/Admin/ReporteGeneralEvento";
 import { confirmarCierreSesion } from "../../utils/confirmDialog.jsx";
 
 const saludo = () => {
@@ -290,6 +291,8 @@ export default function AdminDashboard() {
 
           {/* Main Content */}
           <main className="lg:col-span-3 space-y-6">
+            <ReporteGeneralEvento />
+
             {/* Encabezado */}
             <div>
               <div className="mb-2 flex flex-wrap items-center justify-between gap-4">
